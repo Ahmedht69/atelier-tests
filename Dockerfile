@@ -13,7 +13,9 @@ COPY package.json ./
 COPY src ./src
 COPY public ./public
 # npm, corepack et yarn ne servent pas à l'exécution et apportent leurs propres CVE
-RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* \n  /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \n  /usr/local/bin/yarn /usr/local/bin/yarnpkg
+RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* \
+  /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+  /usr/local/bin/yarn /usr/local/bin/yarnpkg
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=3s \
