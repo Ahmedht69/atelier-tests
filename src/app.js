@@ -3,6 +3,7 @@ const express = require('express');
 const { trouverUtilisateur } = require('./db');
 
 const app = express();
+app.disable('x-powered-by');
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));

@@ -34,4 +34,9 @@ describe('API', () => {
     const ko = await request(app).post('/login').send({ email: 'alice@test.com', password: 'faux' });
     expect(ko.status).toBe(401);
   });
+
+  test('ne divulgue pas la technologie du serveur', async () => {
+    const res = await request(app).get('/users/1');
+    expect(res.headers['x-powered-by']).toBeUndefined();
+  });
 });
