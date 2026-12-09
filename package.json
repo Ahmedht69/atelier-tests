@@ -9,6 +9,7 @@
     "test": "npm run test:unit",
     "test:unit": "jest tests/unit",
     "test:int": "jest --runInBand tests/integration",
+    "test:cov": "jest --runInBand --coverage",
     "test:e2e": "playwright test"
   },
   "jest": {
